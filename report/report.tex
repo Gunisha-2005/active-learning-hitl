@@ -1,0 +1,541 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title{Label-Efficient Human-Assisted Machine Learning\\via Deep Active Learning}
+
+\author{\IEEEauthorblockN{Gunisha Malhotra}
+\IEEEauthorblockA{DS 312: Machine Learning\\
+Embry-Riddle Aeronautical University\\
+MALHOTRG@my.erau.edu}}
+
+\maketitle
+
+\begin{abstract}
+Supervised learning needs labeled data, and labels from human experts are slow and expensive. Human-assisted machine learning reduces this cost by letting the model choose which examples a person labels. This report studies pool-based active learning, in which a model repeatedly selects the most informative unlabeled examples and sends them to a human oracle. We present least-confidence, margin and entropy sampling, Bayesian active learning by disagreement (BALD) with Monte Carlo dropout, and a diversity-aware rule that combines margin scores with greedy $k$-center selection, and implement the loop, all acquisition rules and a simulated noisy oracle. On UCI Optical Digits with a from-scratch NumPy softmax classifier, margin sampling reached 95\% of full-data accuracy with 44\% fewer labels than random labeling in all 10 paired runs ($p=0.002$). On Fashion-MNIST with a convolutional network, margin sampling with 1,000 labels was more accurate than random labeling with 2,000 (0.843 versus 0.838) and beat random on every seed, while entropy, BALD and the diversity rule gave no reliable gain. When the oracle mislabeled 10\% or 20\% of queries, margin sampling kept its advantage, and with 20\% wrong labels it still outperformed random labeling with perfect labels; BALD was the most sensitive to noise. An analysis of the queried examples shows that margin sampling concentrates human effort on confusable classes, asking for nine times as many shirts as trousers.
+\end{abstract}
+
+\begin{IEEEkeywords}
+active learning, human-in-the-loop, uncertainty sampling, BALD, core-set, label noise, label efficiency
+\end{IEEEkeywords}
+
+\section{Introduction and Background}
+
+\subsection{Motivation}
+Supervised classifiers learn from labeled examples, and the labels are
+usually the costly part. An airline can log thousands of maintenance
+entries a day and a hospital archives every scan it takes, yet each record
+becomes a training example only after an expert reads it and assigns a
+class. Because expert hours are limited, the size of the labeling budget,
+rather than the amount of raw data, often decides how good a model can get.
+
+Labeling examples in random order spends much of that budget on easy cases
+the model would already get right. Active learning (AL) changes who picks
+the examples: the model ranks the unlabeled data, and a person labels only
+the examples the model finds most informative~\cite{settles2009}.
+
+\subsection{Human-Assisted Machine Learning}
+In human-assisted (human-in-the-loop) machine learning, people take part
+during training instead of only preparing a dataset
+beforehand~\cite{monarch2021}. They may label data, correct predictions or
+write rules. Active learning is the most common arrangement: the person acts
+as an \emph{oracle} that answers label queries, and the model decides which
+queries deserve the person's time. Settles~\cite{settles2009} separates three
+settings: the model may synthesize new inputs to be labeled, decide one at a
+time whether to query examples arriving in a stream, or rank a whole pool of
+already-collected unlabeled data before each query. The last setting,
+pool-based sampling, matches most annotation projects and is studied here.
+
+\subsection{Related Work}
+Uncertainty sampling, which queries the examples the current model is least
+sure of, dates to Lewis and Gale~\cite{lewis1994}; least-confidence, margin
+\cite{scheffer2001} and entropy scores remain strong baselines. Houlsby et
+al.~\cite{houlsby2011} proposed Bayesian active learning by disagreement
+(BALD), which queries examples on which plausible models disagree. Gal et
+al.~\cite{gal2017} made BALD practical for convolutional networks by
+approximating the posterior with Monte Carlo (MC) dropout~\cite{gal2016}.
+When labels are requested in large batches, top-scoring examples tend to be
+near-duplicates; Sener and Savarese~\cite{sener2018} therefore cast batch
+selection as a core-set problem, and BatchBALD~\cite{kirsch2019} and
+BADGE~\cite{ash2020} combine informativeness with diversity. Ren et
+al.~\cite{ren2022} survey deep AL, and Munjal et al.~\cite{munjal2022} warn
+that, under careful tuning, the gains of many deep AL methods over random
+sampling are smaller than first reported. Real annotators also make
+mistakes~\cite{frenay2014}, a factor most AL benchmarks ignore.
+
+\subsection{Phase 1 Summary and Contributions}
+The Phase 1 status report implemented pool-based AL with a from-scratch
+NumPy softmax classifier on UCI Optical Digits~\cite{alpaydin1998} and found
+that margin sampling reached 95\% of full-data accuracy with about a third
+fewer labels than random labeling. This final report makes four further
+contributions:
+\begin{enumerate}
+\item A single framework covering five acquisition rules (random, least
+confidence, margin, entropy and MC-dropout BALD) and a diversity-aware batch
+rule that combines margin scores with greedy $k$-center selection.
+\item A deep AL study with a convolutional network on
+Fashion-MNIST~\cite{xiao2017}, run over three paired seeds, with an analysis
+of which classes each rule sends to the human and how redundant its batches
+are.
+\item A simulated noisy oracle that mislabels 10\% or 20\% of queries, used
+to test whether AL still pays off when the human makes mistakes.
+\item Released, reproducible code: the NumPy Phase 1 implementation, the
+PyTorch Phase 2 pipeline, and an interactive script in which a person acts
+as the oracle.
+\end{enumerate}
+Section~II develops the theory, Section~III describes the experimental
+setup, Section~IV reports results and Section~V concludes.
+
+\section{Theoretical and Conceptual Study}
+
+\subsection{Pool-Based Active Learning}
+Let $\mathcal{L}$ be a small labeled set, $\mathcal{U}$ a large pool of
+unlabeled inputs and $f$ a classifier that outputs class probabilities
+$P(y\mid x)$ over $K$ classes. An \emph{acquisition function} $s(x)$ scores
+how useful the label of $x$ is expected to be. With budget $B$ and batch size
+$b$, pool-based AL repeats four steps: (1) train $f$ on $\mathcal{L}$;
+(2) compute $s(x)$ for every $x\in\mathcal{U}$; (3) send the selected $b$
+examples to the oracle; (4) move them from $\mathcal{U}$ to $\mathcal{L}$,
+stopping when $|\mathcal{L}|=B$. Only the acquisition rule differs between
+strategies, so holding the model, seed set, batch size and budget fixed
+isolates its effect. Random selection gives the passive baseline.
+
+\subsection{Uncertainty Sampling}
+Uncertainty sampling assumes that the examples the model is least sure of lie
+near its decision boundary, so their labels move the boundary most. Writing
+$y_1$ and $y_2$ for the two most probable classes, the three standard scores
+are
+\begin{align}
+s_{\mathrm{LC}}(x) &= 1 - P(y_1\mid x), \label{eq:lc}\\
+s_{\mathrm{M}}(x)  &= -\left[P(y_1\mid x) - P(y_2\mid x)\right], \label{eq:margin}\\
+s_{\mathrm{H}}(x)  &= -\textstyle\sum_{k} P(y{=}k\mid x)\log P(y{=}k\mid x). \label{eq:ent}
+\end{align}
+For two classes the three produce the same ranking. With ten classes they
+differ: margin rewards examples torn between one specific pair of classes
+(a shirt that might be a T-shirt), while entropy also rewards examples whose
+probability is spread thinly over many classes, including implausible ones.
+
+\subsection{Bayesian Active Learning by Disagreement}
+Predictive uncertainty has two sources. \emph{Aleatoric} uncertainty belongs
+to the data (an image that is genuinely ambiguous) and does not shrink with
+more labels; \emph{epistemic} uncertainty reflects what the model has not yet
+learned and does. Scores (\ref{eq:lc})--(\ref{eq:ent}) mix the two. BALD
+selects the example whose label carries the most mutual information about the
+model parameters $\theta$:
+\begin{equation}
+s_{\mathrm{B}}(x) = \mathbb{H}\!\left[\tfrac{1}{T}\textstyle\sum_t p_t\right]
+ - \tfrac{1}{T}\textstyle\sum_t \mathbb{H}\left[p_t\right], \label{eq:bald}
+\end{equation}
+where $p_t=p_t(y\mid x)$ is the softmax output of the $t$-th of $T$
+stochastic forward passes with dropout left active, which approximates
+sampling $\theta$ from its posterior~\cite{gal2016,gal2017}. The first term
+is the entropy of the averaged prediction; the second is the average entropy
+of the individual passes, which captures aleatoric noise. The difference is
+large only when each pass is confident but the passes disagree.
+
+\subsection{Batch Diversity}
+Labels are requested in batches because retraining after every label is
+slow and annotators work in sessions. Taking the $b$ top-scoring examples can
+yield near-duplicates whose labels say the same thing. The core-set
+view~\cite{sener2018} chooses a batch that covers the feature space: given
+embeddings $\phi(x)$ and the current centers $\mathcal{C}$ (initially the
+labeled set), greedy $k$-center repeatedly adds
+\begin{equation}
+x^{\ast} = \arg\max_{x}\ \min_{c\in\mathcal{C}} \lVert \phi(x)-\phi(c)\rVert_2 .
+\label{eq:kcenter}
+\end{equation}
+Pure core-set ignores uncertainty, so this project uses a two-stage rule,
+\emph{Margin+div.}: shortlist the $10b$ examples with the highest margin
+score, then select $b$ of them with (\ref{eq:kcenter}), using the network's
+128-dimensional penultimate layer as $\phi$.
+
+\subsection{Classifiers}
+Phase 1 used multinomial logistic regression,
+$P(y{=}k\mid x)=\exp(z_k)/\sum_j\exp(z_j)$ with $z_k=w_k^{\top}x+b_k$,
+trained from scratch by full-batch gradient descent on cross-entropy with an
+$L_2$ penalty $\lambda\lVert W\rVert^2/2$; the gradient is
+$\nabla_W=\tfrac1n X^{\top}(P-Y)+\lambda W$. The loss is convex, so the
+comparison between strategies is free of optimization noise. Phase 2 uses a
+small convolutional network (two $3{\times}3$ convolution layers with 16 and
+32 filters, each followed by ReLU and $2{\times}2$ max pooling, a dense layer
+of 128 units and a 10-way output), with dropout of 0.25 before and 0.5 after
+the dense layer. The dropout layers serve both as regularization and as the
+source of the $T$ stochastic passes in (\ref{eq:bald}).
+
+\subsection{Noisy Oracle}
+A real annotator sometimes gives the wrong answer. We model this with a
+symmetric noise oracle: with probability $\rho$ it returns a class drawn
+uniformly from the $K-1$ wrong classes, and otherwise the true class.
+Symmetric noise is the simplest model in the taxonomy of Fr\'enay and
+Verleysen~\cite{frenay2014}; it lowers the value of every label equally, so
+any difference between strategies comes from \emph{which} examples they
+query and how robust the resulting model is to the corrupted labels.
+
+\subsection{Computational Cost}
+Each round retrains the model and scores the pool. Scores
+(\ref{eq:lc})--(\ref{eq:ent}) need one forward pass, $O(|\mathcal{U}|K)$
+beyond the network itself. BALD needs $T$ passes; because dropout acts only
+after the convolutional layers, our implementation computes the convolutional
+features once and samples only the dense layers $T$ times. Margin+div. adds
+$O(10b\cdot(|\mathcal{L}|+b))$ distance computations. With $R=(B-|\mathcal{L}_0|)/b$
+rounds, a larger $b$ means fewer retrainings but potentially more redundancy.
+
+\section{Experimental Setup}
+
+\subsection{Datasets}
+Table~\ref{tab:data} lists the two datasets. UCI Optical
+Digits~\cite{alpaydin1998} (the 1,797-image copy shipped with scikit-learn)
+was used in Phase 1 and is kept as a sanity check. Phase 2 uses
+Fashion-MNIST~\cite{xiao2017}: 70,000 grayscale $28{\times}28$ images of ten
+clothing classes, designed as a harder drop-in replacement for MNIST. Its
+classes differ widely in difficulty: trousers, bags and footwear are easy,
+while shirts, T-shirts, pullovers and coats are often confused, which makes
+it well suited to studying where AL spends human effort.
+
+The Phase 1 report planned to use CIFAR-10~\cite{krizhevsky2009}. The
+experiments below had to run on a two-core CPU without a GPU, where training
+a CIFAR-10 network from scratch dozens of times per strategy was not
+feasible, so Fashion-MNIST was substituted; it keeps the deep-network and
+MC-dropout aspects of the plan at a fraction of the compute. To make
+scoring affordable, the AL pool is a fixed, stratified random subset of
+10,000 of the 60,000 training images (1,000 per class); the full official
+10,000-image test set is used for evaluation and is never queried. Neither
+dataset is included in the submission; they are hosted on the author's ERAU
+web space, and the loader falls back to the official Fashion-MNIST
+repository.
+
+\begin{table}[t]
+\caption{Dataset Details}
+\label{tab:data}
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Property & Optical Digits (Ph.~1) & Fashion-MNIST (Ph.~2)\\
+\midrule
+Images & 1,797 & 70,000 \\
+Features & 64 ($8{\times}8$, 0--16) & 784 ($28{\times}28$, 0--255)\\
+Classes & 10 digits & 10 clothing types\\
+Distribution & 174--183 per class & 7,000 per class\\
+Pool / test & 1,257 / 540 & 10,000 / 10,000\\
+Preprocessing & scaled to $[0,1]$ & scaled to $[0,1]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Implementation}
+All code is Python~3. Phase~1 (softmax regression, gradient descent, query
+strategies, oracle and loop) is written from scratch in NumPy; scikit-learn
+only loads the data and makes the split. Phase~2 uses PyTorch~\cite{paszke2019}
+for the network, while the AL loop, the five acquisition functions, MC-dropout
+BALD, greedy $k$-center selection and the noisy oracle are implemented by
+hand. SciPy provides the Wilcoxon test and Matplotlib the figures. An
+interactive script lets a person label the queried images in a plot window or
+terminal; it was used to check the human-in-the-loop path but not for the
+measured results below. The repository README gives run instructions.
+
+\subsection{Protocol}
+\emph{Phase 1} follows the status report: a 70/30 stratified split, a seed
+set of 2 labels per class, batches of 10 up to 300 labels, 3,000 gradient
+steps per round (learning rate 0.5, $\lambda=10^{-3}$) and 10 paired runs.
+
+\emph{Phase 2.} Each run starts from 20 labels per class (200 in total) and
+queries $b=200$ examples per round until $B=2{,}000$ labels, giving ten
+evaluation points. After every round a new network is trained from random
+initialization with Adam~\cite{kingma2015} (learning rate $10^{-3}$, weight
+decay $10^{-4}$, mini-batch 64) for about 30 epochs, clipped to 500--1,000
+steps. BALD uses $T=20$ dropout samples. Seed $k\in\{0,1,2\}$ fixes the seed
+set, the network initialization and the oracle's noise draws, and is shared
+by all strategies, so comparisons are paired. All six strategies were run
+with a perfect oracle; random, margin, BALD and Margin+div. were also run with
+noise rates $\rho=0.1$ and $0.2$. Three reference networks were trained on
+all 10,000 pool labels for 5,000 steps.
+
+\subsection{Metrics}
+\emph{Labels to target} is the first evaluation point at or above 95\% of
+full-data accuracy. \emph{AULC} is the trapezoid-rule area under the
+learning curve divided by its width, so 1.0 is perfect. We also report
+accuracy at 1,000 and 2,000 labels and wall-clock time per run. With three
+seeds per strategy, formal tests have little power, so for Phase~2 we report
+per-seed paired differences and the number of seeds on which a strategy beats
+random; the ten-run Phase~1 experiment supports a Wilcoxon signed-rank test.
+
+\section{Results and Analysis}
+
+\subsection{Phase 1 Baseline: Optical Digits}
+Table~\ref{tab:p1} reproduces the Phase~1 experiment with the released
+NumPy code. The full-data model scores 0.9685 (523 of 540 test images), so the
+target is 0.920. Margin sampling reaches it with 90 labels on the mean curve
+against 160 for random labeling, 44\% fewer, and needs fewer labels than
+random in all 10 paired runs (Wilcoxon signed-rank $p=0.002$). The exact
+label counts differ slightly from the status report (100 versus 150) because
+the final code draws its seed sets and random queries from different
+random-number streams; the ranking of strategies and the significance are
+unchanged. A linear model on clean, low-resolution digits is a favorable
+case for AL, so Phase~2 asks whether the gains survive a deep network,
+a harder dataset and an imperfect human.
+
+\begin{table}[t]
+\caption{Phase 1 (Optical Digits, NumPy softmax, 10 runs)}
+\label{tab:p1}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Strategy & \multicolumn{2}{c}{Labels to target} & Acc.\ at & AULC\\
+ & mean curve & per run & 100 labels & \\
+\midrule
+Margin      & \textbf{90}  & \textbf{87 $\pm$ 11} & \textbf{0.938} & \textbf{0.935}\\
+Least conf. & 110 & 106 $\pm$ 14 & 0.914 & 0.927\\
+Entropy     & 120 & 118 $\pm$ 13 & 0.906 & 0.917\\
+Random      & 160 & 167 $\pm$ 24 & 0.895 & 0.904\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Phase 2 Learning Curves}
+The three reference networks trained on all 10,000 pool labels reach
+$0.889\pm0.004$, which sets the 95\% target at 0.844. Fig.~\ref{fig:curves}
+and Table~\ref{tab:p2} summarize the clean-oracle runs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_learning_curves.pdf}
+\caption{Fashion-MNIST test accuracy versus number of labeled examples
+(mean of 3 paired runs; shading is $\pm1$ s.d.\ for random and Margin+div.).
+Dashed: network trained on all 10,000 pool labels; dotted: 95\% target.}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[t]
+\caption{Phase 2 (Fashion-MNIST, CNN, perfect oracle, 3 runs)}
+\label{tab:p2}
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Strategy & Labels to & Acc.\ at & Acc.\ at & AULC & Gain vs.\\
+ & target & 1,000 & 2,000 & & random\\
+\midrule
+Margin      & \textbf{1,600} & \textbf{0.843} & \textbf{0.859} & \textbf{0.831} & \textbf{+1.5 (3/3)}\\
+Least conf. & 1,800 & 0.828 & 0.851 & 0.823 & +0.8 (3/3)\\
+Margin+div. & 1,800 & 0.822 & 0.850 & 0.819 & +0.4 (2/3)\\
+BALD        & 2,000 & 0.819 & 0.847 & 0.815 & $-$0.0 (1/3)\\
+Entropy     & 2,000 & 0.817 & 0.846 & 0.815 & $-$0.1 (1/3)\\
+Random      & $>$2,000 & 0.820 & 0.838 & 0.815 & --\\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{\footnotesize Labels to target
+are read off the mean curve. Gain is the paired AULC difference in
+percentage points, with the number of seeds on which the strategy beat
+random. Standard deviations across seeds are 0.001--0.009 for accuracy and
+at most 0.004 for AULC.}
+\end{tabular}
+\end{table}
+
+Margin sampling is the clear winner. With 1,000 labels it reaches 0.843,
+higher than random labeling achieves with 2,000 (0.838), so in this range it
+delivers the same accuracy for less than half the human effort. It reaches
+the target with 1,600 labels on the mean curve (per run: 1,000, 1,400 and
+1,600), whereas random labeling reaches it in only one of three runs within
+the 2,000-label budget. Its AULC beats random on every seed, by 1.1 to 2.0
+points. Least confidence is second, also beating random on all three seeds.
+
+Entropy and BALD, by contrast, are indistinguishable from random
+(AULC difference within $\pm0.4$ points, winning on one seed of three). The
+entropy result echoes Phase~1, where entropy was the weakest uncertainty
+score. That BALD does not beat random departs from Gal et al.~\cite{gal2017}
+but agrees with the more recent finding of Munjal et al.~\cite{munjal2022}
+that well-regularized networks narrow or erase the gap between sophisticated
+acquisition functions and random sampling. Two features of our setup are
+likely contributors: dropout acts only on the dense layers, so the 20 MC
+samples share the same convolutional features and give a coarse posterior;
+and each round queries 200 examples at once, where BALD's top-$b$ selection
+is known to produce redundant batches~\cite{kirsch2019}. The dip in all
+curves at 800 and 1,200 labels is shared by every strategy because the
+training seed for each round is common to all of them; it reflects
+initialization variance, not acquisition.
+
+\subsection{Which Examples Each Strategy Queries}
+Fig.~\ref{fig:classes} and Table~\ref{tab:q} show where each rule spends the
+1,800 queried labels. Random labeling stays close to the uniform 180 per
+class. Margin sampling does not: it asks for 421 shirts, 329 coats and 308
+pullovers but only 46 trousers and 61 bags, a ninefold spread. These are
+exactly the classes a person would call hard and easy, since shirts,
+T-shirts, pullovers and coats share a silhouette at $28{\times}28$ while
+trousers and bags do not. The network therefore discovers on its own which
+distinctions are difficult and routes human effort there. At query time the
+examples margin chose had a mean top-class probability of 0.44, against 0.86
+for random choices.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_query_classes.pdf}
+\caption{Average number of the 1,800 queried labels in each class (3 runs,
+perfect oracle). Dotted line: uniform split of 180 per class.}
+\label{fig:classes}
+\end{figure}
+
+\begin{table}[t]
+\caption{Statistics of the Queried Examples (Perfect Oracle)}
+\label{tab:q}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Strategy & Mean conf. & Class CV & Batch class & Most / least\\
+ & of queries & of queries & entropy (bits) & queried \\
+\midrule
+Least conf. & 0.41 & 0.82 & 2.67 & Shirt/Trouser\\
+Margin      & 0.44 & 0.70 & 2.89 & Shirt/Trouser\\
+Entropy     & 0.46 & 0.74 & 2.62 & Shirt/Boot\\
+Margin+div. & 0.55 & 0.62 & 2.92 & Shirt/Trouser\\
+BALD        & 0.67 & 0.27 & 3.05 & Dress/Trouser\\
+Random      & 0.86 & 0.03 & 3.29 & Trouser/Boot\\
+\bottomrule
+\multicolumn{5}{@{}p{0.95\columnwidth}@{}}{\footnotesize CV: coefficient of
+variation of per-class query counts. Batch class entropy: entropy of the
+class mix within each 200-example batch (maximum $\log_2 10=3.32$).}
+\end{tabular}
+\end{table}
+
+BALD behaves differently from the uncertainty scores. Its queries are far
+more confident (0.67) and far more evenly spread over classes (CV 0.27), and
+its most-queried class is Dress rather than Shirt. It favors images on which
+the dropout samples disagree, which is not the same as images near the
+current decision boundary; in this experiment that choice produced labels
+that were less useful than margin's.
+
+\subsection{Effect of Batch Diversity}
+The within-batch class entropy in Table~\ref{tab:q} measures redundancy:
+lower values mean more of a batch falls in the same few classes. Entropy and
+least confidence produce the most concentrated batches (2.62 and 2.67 bits),
+consistent with the redundant early batches observed for entropy in
+Phase~1. The $k$-center step raised margin's first-batch class entropy from
+2.92 to 3.09 bits, but over the whole run the gain was small (2.89 to 2.92),
+and it lowered the uncertainty of the queried examples (mean confidence 0.44
+to 0.55). The net effect was negative: Margin+div. trailed plain margin on
+every seed. With 10,000 pool images and a 2,000-example shortlist, margin's
+top 200 were already varied enough that trading uncertainty for coverage did
+not pay. Diversity is likely to matter more with larger batches relative to
+the pool, or for scores like entropy whose batches are more redundant.
+
+\subsection{Robustness to a Noisy Human Oracle}
+Fig.~\ref{fig:noise} and Table~\ref{tab:noise} repeat the main strategies
+with an oracle that mislabels 10\% or 20\% of queries (realized rates 10.2\%
+and 19.7\%). This is the most practically important test, because AL sends
+the human the hardest examples, which are precisely those a real annotator
+is most likely to get wrong.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_noise.pdf}
+\caption{Effect of oracle label noise (mean of 3 paired runs). Left:
+accuracy after 2,000 labels. Right: AULC difference from random labeling at
+the same noise level, in percentage points.}
+\label{fig:noise}
+\end{figure}
+
+\begin{table}[t]
+\caption{Accuracy at 2,000 Labels and AULC Under Oracle Noise}
+\label{tab:noise}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$\rho=0$} & \multicolumn{2}{c}{$\rho=0.1$} & \multicolumn{2}{c}{$\rho=0.2$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Strategy & Acc. & AULC & Acc. & AULC & Acc. & AULC\\
+\midrule
+Margin      & \textbf{.859} & \textbf{.831} & \textbf{.854} & \textbf{.818} & \textbf{.845} & \textbf{.808}\\
+Margin+div. & .850 & .819 & .832 & .806 & .836 & .792\\
+BALD        & .847 & .815 & .832 & .800 & .816 & .781\\
+Random      & .838 & .815 & .828 & .804 & .821 & .790\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Margin sampling keeps its advantage under noise. Its AULC gain over random is
+1.4 points at 10\% noise and 1.7 points at 20\%, and it beats random on all
+three seeds at both levels. Margin trained on labels of which one in five is
+wrong (0.845 at 2,000 labels) still outperforms random labeling with a
+perfect oracle (0.838), and at 10\% noise it reaches the target with the same
+1,600 labels as with clean labels. BALD is the least robust: its accuracy at
+2,000 labels falls by 3.1 points between $\rho=0$ and $\rho=0.2$, against 1.4
+for margin and 1.7 for random, and at 20\% noise it is below random on all
+three seeds. Margin+div.\ stays close to random. One plausible reading is
+that a noisy label near the boundary is partly self-correcting, because
+margin keeps querying the same confused region and later correct labels
+outvote earlier wrong ones, whereas BALD's queries are spread across the
+space and a wrong label is less likely to be revisited. Testing this would
+require tracking individual corrupted examples, which we leave to future work.
+
+\subsection{Cost and Practical Implications}
+A complete run of ten rounds took about 1.5 minutes for random, margin and
+the other single-pass scores, 1.6 minutes for Margin+div.\ and 2.3 minutes
+for BALD on one CPU core, so acquisition costs are small next to retraining.
+As an illustration, if a specialist needs 30 seconds per label, matching
+random labeling's accuracy at 2,000 labels with margin sampling's 1,000 saves
+more than 8 hours of expert time. On projects needing tens of thousands of
+labels, such as aircraft maintenance records or medical images, the savings
+scale accordingly.
+
+The results also suggest how to run such a project. Margin sampling is cheap,
+requires no change to the model and gave the largest and most reliable gains,
+including with an imperfect annotator, so it is a sensible default. The more
+elaborate BALD did not justify its extra cost here. Because AL deliberately
+over-samples hard classes (shirts were queried nine times as often as
+trousers), the labeled set must not be used to estimate class frequencies,
+and evaluation must always use an independent, randomly drawn test set.
+
+\subsection{Limitations}
+Three seeds per configuration show consistent signs but cannot support
+strong significance claims, and differences under about 0.5 AULC points
+(BALD, entropy, Margin+div.\ versus random) should be read as ties. The
+network is small and trained for a fixed schedule, so absolute accuracies
+are below the state of the art for Fashion-MNIST. The noise model is
+symmetric, whereas real annotators confuse similar classes (shirt and
+T-shirt) more than dissimilar ones; class-dependent noise would hit the
+examples margin selects hardest. Finally, the human-in-the-loop interface was
+exercised only as a demonstration, so the study measures label counts rather
+than real annotation time.
+
+\section{Conclusion and Future Work}
+This project studied pool-based active learning as a way to make human
+labeling effort go further, implementing the full loop, five acquisition
+rules, a diversity-aware batch rule and a noisy oracle. On Optical Digits
+with a from-scratch softmax model, margin sampling reached 95\% of
+full-data accuracy with 44\% fewer labels than random labeling in every
+paired run. On Fashion-MNIST with a convolutional network, margin sampling
+matched random labeling's 2,000-label accuracy with 1,000 labels, beat random
+on every seed, and kept that lead when 10\% or 20\% of the human's answers
+were wrong. It did so by steering labels toward the genuinely confusable
+classes. Entropy, BALD and the diversity-augmented margin rule offered no
+reliable gain in this setting, and BALD was the most sensitive to label noise.
+
+Future work will (1) scale the study to CIFAR-10 and deeper networks on a
+GPU, with more seeds for formal significance tests; (2) replace symmetric
+noise with class-dependent noise estimated from real annotators, and add
+noise-aware rules that re-query doubtful labels; (3) evaluate
+batch-aware methods such as BatchBALD~\cite{kirsch2019} and
+BADGE~\cite{ash2020}; and (4) run a small user study with the interactive
+labeling tool to measure real annotation time and accuracy.
+
+\section*{Code and Data Availability}
+Code, raw results and run instructions:
+\url{https://github.com/GITHUB-USERNAME/active-learning-hitl}. The datasets
+are hosted on the author's ERAU web space; see the repository README.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

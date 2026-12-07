@@ -1,0 +1,1 @@
+{"strategy": "full", "seed": 1, "acc": 0.8915, "n_labels": 10000, "seconds": 207.86023116111755, "config": {"pool_size": 10000, "init_per_class": 20, "batch": 200, "budget": 2000, "T": 20}}

@@ -1,0 +1,465 @@
+DONE /home/claude/active-learning-hitl/results/phase2/full_full_s0.json in 202s
+DONE /home/claude/active-learning-hitl/results/phase2/full_full_s1.json in 208s
+  [bald s0 n0.0] labels=  200 acc=0.7688
+  [bald s0 n0.0] labels=  400 acc=0.8031
+  [bald s0 n0.0] labels=  600 acc=0.8174
+  [bald s0 n0.0] labels=  800 acc=0.8120
+  [bald s0 n0.0] labels= 1000 acc=0.8175
+  [bald s0 n0.0] labels= 1200 acc=0.8118
+  [bald s0 n0.0] labels= 1400 acc=0.8209
+  [bald s0 n0.0] labels= 1600 acc=0.8256
+  [bald s0 n0.0] labels= 1800 acc=0.8372
+DONE /home/claude/active-learning-hitl/results/phase2/full_full_s2.json in 130s
+  [bald s1 n0.0] labels=  200 acc=0.7677
+  [bald s0 n0.0] labels= 2000 acc=0.8458
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_bald_s0.json in 136s
+  [bald s1 n0.0] labels=  400 acc=0.7938
+  [bald s2 n0.0] labels=  200 acc=0.7646
+  [bald s1 n0.0] labels=  600 acc=0.8069
+  [bald s2 n0.0] labels=  400 acc=0.7764
+  [bald s1 n0.0] labels=  800 acc=0.7981
+  [bald s2 n0.0] labels=  600 acc=0.8089
+  [bald s1 n0.0] labels= 1000 acc=0.8205
+  [bald s2 n0.0] labels=  800 acc=0.8030
+  [bald s1 n0.0] labels= 1200 acc=0.7965
+  [bald s2 n0.0] labels= 1000 acc=0.8193
+  [bald s2 n0.0] labels= 1200 acc=0.8137
+  [bald s1 n0.0] labels= 1400 acc=0.8339
+  [bald s2 n0.0] labels= 1400 acc=0.8128
+  [bald s1 n0.0] labels= 1600 acc=0.8375
+  [bald s2 n0.0] labels= 1600 acc=0.8354
+  [bald s1 n0.0] labels= 1800 acc=0.8432
+  [bald s2 n0.0] labels= 1800 acc=0.8351
+  [bald s1 n0.0] labels= 2000 acc=0.8513
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_bald_s1.json in 136s
+  [random s0 n0.0] labels=  200 acc=0.7688
+  [bald s2 n0.0] labels= 2000 acc=0.8427
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_bald_s2.json in 133s
+  [random s0 n0.0] labels=  400 acc=0.8008
+  [least_conf s0 n0.0] labels=  200 acc=0.7688
+  [random s0 n0.0] labels=  600 acc=0.8185
+  [random s0 n0.0] labels=  800 acc=0.8079
+  [least_conf s0 n0.0] labels=  400 acc=0.8011
+  [random s0 n0.0] labels= 1000 acc=0.8256
+  [least_conf s0 n0.0] labels=  600 acc=0.8300
+  [random s0 n0.0] labels= 1200 acc=0.8258
+  [least_conf s0 n0.0] labels=  800 acc=0.8059
+  [random s0 n0.0] labels= 1400 acc=0.8179
+  [least_conf s0 n0.0] labels= 1000 acc=0.8296
+  [random s0 n0.0] labels= 1600 acc=0.8321
+  [least_conf s0 n0.0] labels= 1200 acc=0.8346
+  [least_conf s0 n0.0] labels= 1400 acc=0.8158
+  [random s0 n0.0] labels= 1800 acc=0.8452
+  [least_conf s0 n0.0] labels= 1600 acc=0.8482
+  [random s0 n0.0] labels= 2000 acc=0.8454
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_random_s0.json in 90s
+  [margin s0 n0.0] labels=  200 acc=0.7688
+  [least_conf s0 n0.0] labels= 1800 acc=0.8521
+  [margin s0 n0.0] labels=  400 acc=0.8029
+  [least_conf s0 n0.0] labels= 2000 acc=0.8595
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_least_conf_s0.json in 106s
+  [margin s0 n0.0] labels=  600 acc=0.8343
+  [entropy s0 n0.0] labels=  200 acc=0.7688
+  [margin s0 n0.0] labels=  800 acc=0.8146
+  [margin s0 n0.0] labels= 1000 acc=0.8397
+  [entropy s0 n0.0] labels=  400 acc=0.7903
+  [margin s0 n0.0] labels= 1200 acc=0.8316
+  [entropy s0 n0.0] labels=  600 acc=0.8177
+  [entropy s0 n0.0] labels=  800 acc=0.8034
+  [margin s0 n0.0] labels= 1400 acc=0.8270
+  [entropy s0 n0.0] labels= 1000 acc=0.8237
+  [margin s0 n0.0] labels= 1600 acc=0.8565
+  [entropy s0 n0.0] labels= 1200 acc=0.8096
+  [entropy s0 n0.0] labels= 1400 acc=0.8193
+  [margin s0 n0.0] labels= 1800 acc=0.8568
+  [margin s0 n0.0] labels= 2000 acc=0.8616
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_margin_s0.json in 89s
+  [entropy s0 n0.0] labels= 1600 acc=0.8407
+  [margin_div s0 n0.0] labels=  200 acc=0.7688
+  [entropy s0 n0.0] labels= 1800 acc=0.8445
+  [margin_div s0 n0.0] labels=  400 acc=0.7987
+  [margin_div s0 n0.0] labels=  600 acc=0.8123
+  [entropy s0 n0.0] labels= 2000 acc=0.8485
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_entropy_s0.json in 89s
+  [margin_div s0 n0.0] labels=  800 acc=0.7996
+  [random s1 n0.0] labels=  200 acc=0.7677
+  [margin_div s0 n0.0] labels= 1000 acc=0.8230
+  [random s1 n0.0] labels=  400 acc=0.7919
+  [random s1 n0.0] labels=  600 acc=0.8086
+  [margin_div s0 n0.0] labels= 1200 acc=0.8244
+  [random s1 n0.0] labels=  800 acc=0.7994
+  [margin_div s0 n0.0] labels= 1400 acc=0.8184
+  [random s1 n0.0] labels= 1000 acc=0.8137
+  [margin_div s0 n0.0] labels= 1600 acc=0.8368
+  [random s1 n0.0] labels= 1200 acc=0.8143
+  [random s1 n0.0] labels= 1400 acc=0.8166
+  [margin_div s0 n0.0] labels= 1800 acc=0.8505
+  [random s1 n0.0] labels= 1600 acc=0.8275
+  [margin_div s0 n0.0] labels= 2000 acc=0.8621
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_margin_div_s0.json in 95s
+  [least_conf s1 n0.0] labels=  200 acc=0.7677
+  [random s1 n0.0] labels= 1800 acc=0.8319
+  [least_conf s1 n0.0] labels=  400 acc=0.7970
+  [least_conf s1 n0.0] labels=  600 acc=0.8205
+  [random s1 n0.0] labels= 2000 acc=0.8357
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_random_s1.json in 92s
+  [least_conf s1 n0.0] labels=  800 acc=0.7994
+  [margin s1 n0.0] labels=  200 acc=0.7677
+  [least_conf s1 n0.0] labels= 1000 acc=0.8334
+  [margin s1 n0.0] labels=  400 acc=0.8035
+  [margin s1 n0.0] labels=  600 acc=0.8256
+  [least_conf s1 n0.0] labels= 1200 acc=0.8219
+  [margin s1 n0.0] labels=  800 acc=0.8047
+  [least_conf s1 n0.0] labels= 1400 acc=0.8455
+  [margin s1 n0.0] labels= 1000 acc=0.8377
+  [margin s1 n0.0] labels= 1200 acc=0.8352
+  [least_conf s1 n0.0] labels= 1600 acc=0.8322
+  [margin s1 n0.0] labels= 1400 acc=0.8511
+  [least_conf s1 n0.0] labels= 1800 acc=0.8386
+  [margin s1 n0.0] labels= 1600 acc=0.8433
+  [least_conf s1 n0.0] labels= 2000 acc=0.8428
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_least_conf_s1.json in 92s
+  [entropy s1 n0.0] labels=  200 acc=0.7677
+  [margin s1 n0.0] labels= 1800 acc=0.8337
+  [entropy s1 n0.0] labels=  400 acc=0.7915
+  [entropy s1 n0.0] labels=  600 acc=0.7942
+  [margin s1 n0.0] labels= 2000 acc=0.8556
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_margin_s1.json in 93s
+  [entropy s1 n0.0] labels=  800 acc=0.7740
+  [margin_div s1 n0.0] labels=  200 acc=0.7677
+  [entropy s1 n0.0] labels= 1000 acc=0.8192
+  [margin_div s1 n0.0] labels=  400 acc=0.7918
+  [entropy s1 n0.0] labels= 1200 acc=0.8101
+  [margin_div s1 n0.0] labels=  600 acc=0.7999
+  [entropy s1 n0.0] labels= 1400 acc=0.8429
+  [margin_div s1 n0.0] labels=  800 acc=0.7996
+  [entropy s1 n0.0] labels= 1600 acc=0.8503
+  [margin_div s1 n0.0] labels= 1000 acc=0.8140
+  [margin_div s1 n0.0] labels= 1200 acc=0.8179
+  [entropy s1 n0.0] labels= 1800 acc=0.8421
+  [margin_div s1 n0.0] labels= 1400 acc=0.8331
+  [entropy s1 n0.0] labels= 2000 acc=0.8466
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_entropy_s1.json in 91s
+  [margin_div s1 n0.0] labels= 1600 acc=0.8341
+  [random s2 n0.0] labels=  200 acc=0.7646
+  [random s2 n0.0] labels=  400 acc=0.7808
+  [margin_div s1 n0.0] labels= 1800 acc=0.8512
+  [random s2 n0.0] labels=  600 acc=0.8044
+  [random s2 n0.0] labels=  800 acc=0.8101
+  [margin_div s1 n0.0] labels= 2000 acc=0.8402
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_margin_div_s1.json in 98s
+  [least_conf s2 n0.0] labels=  200 acc=0.7646
+  [random s2 n0.0] labels= 1000 acc=0.8212
+  [least_conf s2 n0.0] labels=  400 acc=0.7946
+  [random s2 n0.0] labels= 1200 acc=0.8172
+  [least_conf s2 n0.0] labels=  600 acc=0.8096
+  [random s2 n0.0] labels= 1400 acc=0.8281
+  [least_conf s2 n0.0] labels=  800 acc=0.8091
+  [least_conf s2 n0.0] labels= 1000 acc=0.8222
+  [random s2 n0.0] labels= 1600 acc=0.8338
+  [least_conf s2 n0.0] labels= 1200 acc=0.8121
+  [random s2 n0.0] labels= 1800 acc=0.8283
+  [least_conf s2 n0.0] labels= 1400 acc=0.8427
+  [random s2 n0.0] labels= 2000 acc=0.8320
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_random_s2.json in 94s
+  [least_conf s2 n0.0] labels= 1600 acc=0.8507
+  [margin s2 n0.0] labels=  200 acc=0.7646
+  [least_conf s2 n0.0] labels= 1800 acc=0.8551
+  [margin s2 n0.0] labels=  400 acc=0.8096
+  [margin s2 n0.0] labels=  600 acc=0.8254
+  [least_conf s2 n0.0] labels= 2000 acc=0.8508
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_least_conf_s2.json in 91s
+  [margin s2 n0.0] labels=  800 acc=0.8228
+  [entropy s2 n0.0] labels=  200 acc=0.7646
+  [margin s2 n0.0] labels= 1000 acc=0.8505
+  [entropy s2 n0.0] labels=  400 acc=0.7898
+  [margin s2 n0.0] labels= 1200 acc=0.8251
+  [entropy s2 n0.0] labels=  600 acc=0.7911
+  [entropy s2 n0.0] labels=  800 acc=0.7936
+  [margin s2 n0.0] labels= 1400 acc=0.8497
+  [entropy s2 n0.0] labels= 1000 acc=0.8070
+  [margin s2 n0.0] labels= 1600 acc=0.8486
+  [entropy s2 n0.0] labels= 1200 acc=0.8106
+  [entropy s2 n0.0] labels= 1400 acc=0.8386
+  [margin s2 n0.0] labels= 1800 acc=0.8550
+  [entropy s2 n0.0] labels= 1600 acc=0.8378
+  [margin s2 n0.0] labels= 2000 acc=0.8601
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_margin_s2.json in 96s
+  [entropy s2 n0.0] labels= 1800 acc=0.8302
+  [margin_div s2 n0.0] labels=  200 acc=0.7646
+  [margin_div s2 n0.0] labels=  400 acc=0.7982
+  [entropy s2 n0.0] labels= 2000 acc=0.8430
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_entropy_s2.json in 89s
+  [margin_div s2 n0.0] labels=  600 acc=0.7891
+  [bald s0 n0.1] labels=  200 acc=0.7268
+  [margin_div s2 n0.0] labels=  800 acc=0.8102
+  [bald s0 n0.1] labels=  400 acc=0.7736
+  [margin_div s2 n0.0] labels= 1000 acc=0.8299
+  [bald s0 n0.1] labels=  600 acc=0.7895
+  [margin_div s2 n0.0] labels= 1200 acc=0.8285
+  [bald s0 n0.1] labels=  800 acc=0.7914
+  [margin_div s2 n0.0] labels= 1400 acc=0.8454
+  [bald s0 n0.1] labels= 1000 acc=0.7929
+  [margin_div s2 n0.0] labels= 1600 acc=0.8395
+  [bald s0 n0.1] labels= 1200 acc=0.8044
+  [margin_div s2 n0.0] labels= 1800 acc=0.8397
+  [bald s0 n0.1] labels= 1400 acc=0.8032
+  [margin_div s2 n0.0] labels= 2000 acc=0.8472
+DONE /home/claude/active-learning-hitl/results/phase2/0.0_margin_div_s2.json in 101s
+  [bald s1 n0.1] labels=  200 acc=0.7335
+  [bald s0 n0.1] labels= 1600 acc=0.8048
+  [bald s1 n0.1] labels=  400 acc=0.7756
+  [bald s1 n0.1] labels=  600 acc=0.7989
+  [bald s0 n0.1] labels= 1800 acc=0.8166
+  [bald s1 n0.1] labels=  800 acc=0.7802
+  [bald s0 n0.1] labels= 2000 acc=0.8292
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_bald_s0.json in 130s
+  [bald s1 n0.1] labels= 1000 acc=0.8102
+  [bald s2 n0.1] labels=  200 acc=0.7308
+  [bald s1 n0.1] labels= 1200 acc=0.7981
+  [bald s2 n0.1] labels=  400 acc=0.7670
+  [bald s2 n0.1] labels=  600 acc=0.7955
+  [bald s1 n0.1] labels= 1400 acc=0.8276
+  [bald s2 n0.1] labels=  800 acc=0.7996
+  [bald s1 n0.1] labels= 1600 acc=0.8216
+  [bald s2 n0.1] labels= 1000 acc=0.7982
+  [bald s1 n0.1] labels= 1800 acc=0.8325
+  [bald s2 n0.1] labels= 1200 acc=0.8023
+  [bald s1 n0.1] labels= 2000 acc=0.8425
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_bald_s1.json in 130s
+  [bald s2 n0.1] labels= 1400 acc=0.8216
+  [bald s0 n0.2] labels=  200 acc=0.6889
+  [bald s2 n0.1] labels= 1600 acc=0.8310
+  [bald s0 n0.2] labels=  400 acc=0.7520
+  [bald s2 n0.1] labels= 1800 acc=0.8130
+  [bald s0 n0.2] labels=  600 acc=0.7845
+  [bald s0 n0.2] labels=  800 acc=0.7903
+  [bald s2 n0.1] labels= 2000 acc=0.8229
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_bald_s2.json in 135s
+  [bald s0 n0.2] labels= 1000 acc=0.7950
+  [bald s1 n0.2] labels=  200 acc=0.7011
+  [bald s0 n0.2] labels= 1200 acc=0.7943
+  [bald s1 n0.2] labels=  400 acc=0.7254
+  [bald s0 n0.2] labels= 1400 acc=0.7851
+  [bald s1 n0.2] labels=  600 acc=0.7697
+  [bald s0 n0.2] labels= 1600 acc=0.7947
+  [bald s1 n0.2] labels=  800 acc=0.7499
+  [bald s1 n0.2] labels= 1000 acc=0.7850
+  [bald s0 n0.2] labels= 1800 acc=0.8082
+  [bald s1 n0.2] labels= 1200 acc=0.7808
+  [bald s0 n0.2] labels= 2000 acc=0.8172
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_bald_s0.json in 135s
+  [bald s1 n0.2] labels= 1400 acc=0.7903
+  [bald s2 n0.2] labels=  200 acc=0.6911
+  [bald s2 n0.2] labels=  400 acc=0.7523
+  [bald s1 n0.2] labels= 1600 acc=0.8001
+  [bald s2 n0.2] labels=  600 acc=0.7666
+  [bald s1 n0.2] labels= 1800 acc=0.7955
+  [bald s2 n0.2] labels=  800 acc=0.7889
+  [bald s2 n0.2] labels= 1000 acc=0.8030
+  [bald s1 n0.2] labels= 2000 acc=0.8038
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_bald_s1.json in 141s
+  [random s0 n0.1] labels=  200 acc=0.7268
+  [bald s2 n0.2] labels= 1200 acc=0.7914
+  [random s0 n0.1] labels=  400 acc=0.7844
+  [random s0 n0.1] labels=  600 acc=0.8131
+  [bald s2 n0.2] labels= 1400 acc=0.8076
+  [random s0 n0.1] labels=  800 acc=0.7970
+  [random s0 n0.1] labels= 1000 acc=0.8129
+  [bald s2 n0.2] labels= 1600 acc=0.8067
+  [random s0 n0.1] labels= 1200 acc=0.8102
+  [random s0 n0.1] labels= 1400 acc=0.8063
+  [bald s2 n0.2] labels= 1800 acc=0.8079
+  [random s0 n0.1] labels= 1600 acc=0.8235
+  [bald s2 n0.2] labels= 2000 acc=0.8261
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_bald_s2.json in 161s
+  [random s0 n0.1] labels= 1800 acc=0.8317
+  [margin s0 n0.1] labels=  200 acc=0.7268
+  [margin s0 n0.1] labels=  400 acc=0.7854
+  [random s0 n0.1] labels= 2000 acc=0.8268
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_random_s0.json in 120s
+  [margin_div s0 n0.1] labels=  200 acc=0.7268
+  [margin s0 n0.1] labels=  600 acc=0.8216
+  [margin_div s0 n0.1] labels=  400 acc=0.7515
+  [margin s0 n0.1] labels=  800 acc=0.8138
+  [margin_div s0 n0.1] labels=  600 acc=0.7891
+  [margin s0 n0.1] labels= 1000 acc=0.8365
+  [margin_div s0 n0.1] labels=  800 acc=0.7821
+  [margin s0 n0.1] labels= 1200 acc=0.8376
+  [margin s0 n0.1] labels= 1400 acc=0.8177
+  [margin_div s0 n0.1] labels= 1000 acc=0.8132
+  [margin_div s0 n0.1] labels= 1200 acc=0.8248
+  [margin s0 n0.1] labels= 1600 acc=0.8466
+  [margin_div s0 n0.1] labels= 1400 acc=0.8063
+  [margin s0 n0.1] labels= 1800 acc=0.8404
+  [margin_div s0 n0.1] labels= 1600 acc=0.8292
+  [margin s0 n0.1] labels= 2000 acc=0.8518
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_margin_s0.json in 96s
+  [random s1 n0.1] labels=  200 acc=0.7335
+  [margin_div s0 n0.1] labels= 1800 acc=0.8478
+  [random s1 n0.1] labels=  400 acc=0.7539
+  [margin_div s0 n0.1] labels= 2000 acc=0.8433
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_margin_div_s0.json in 101s
+  [random s1 n0.1] labels=  600 acc=0.7903
+  [margin s1 n0.1] labels=  200 acc=0.7335
+  [random s1 n0.1] labels=  800 acc=0.7859
+  [margin s1 n0.1] labels=  400 acc=0.7610
+  [random s1 n0.1] labels= 1000 acc=0.8120
+  [margin s1 n0.1] labels=  600 acc=0.8027
+  [random s1 n0.1] labels= 1200 acc=0.8155
+  [margin s1 n0.1] labels=  800 acc=0.7908
+  [random s1 n0.1] labels= 1400 acc=0.8249
+  [margin s1 n0.1] labels= 1000 acc=0.8294
+  [random s1 n0.1] labels= 1600 acc=0.8321
+  [margin s1 n0.1] labels= 1200 acc=0.8289
+  [random s1 n0.1] labels= 1800 acc=0.8290
+  [margin s1 n0.1] labels= 1400 acc=0.8398
+  [random s1 n0.1] labels= 2000 acc=0.8283
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_random_s1.json in 95s
+  [margin s1 n0.1] labels= 1600 acc=0.8417
+  [margin_div s1 n0.1] labels=  200 acc=0.7335
+  [margin s1 n0.1] labels= 1800 acc=0.8457
+  [margin_div s1 n0.1] labels=  400 acc=0.7946
+  [margin_div s1 n0.1] labels=  600 acc=0.7963
+  [margin s1 n0.1] labels= 2000 acc=0.8479
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_margin_s1.json in 97s
+  [margin_div s1 n0.1] labels=  800 acc=0.7876
+  [random s2 n0.1] labels=  200 acc=0.7308
+  [margin_div s1 n0.1] labels= 1000 acc=0.8026
+  [random s2 n0.1] labels=  400 acc=0.7794
+  [margin_div s1 n0.1] labels= 1200 acc=0.8045
+  [random s2 n0.1] labels=  600 acc=0.7948
+  [random s2 n0.1] labels=  800 acc=0.7929
+  [margin_div s1 n0.1] labels= 1400 acc=0.8296
+  [random s2 n0.1] labels= 1000 acc=0.8076
+  [margin_div s1 n0.1] labels= 1600 acc=0.8204
+  [random s2 n0.1] labels= 1200 acc=0.8099
+  [random s2 n0.1] labels= 1400 acc=0.8240
+  [margin_div s1 n0.1] labels= 1800 acc=0.8259
+  [random s2 n0.1] labels= 1600 acc=0.8233
+  [margin_div s1 n0.1] labels= 2000 acc=0.8216
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_margin_div_s1.json in 100s
+  [random s2 n0.1] labels= 1800 acc=0.8209
+  [margin s2 n0.1] labels=  200 acc=0.7308
+  [margin s2 n0.1] labels=  400 acc=0.8024
+  [random s2 n0.1] labels= 2000 acc=0.8279
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_random_s2.json in 91s
+  [margin_div s2 n0.1] labels=  200 acc=0.7308
+  [margin s2 n0.1] labels=  600 acc=0.7975
+  [margin_div s2 n0.1] labels=  400 acc=0.7773
+  [margin s2 n0.1] labels=  800 acc=0.8006
+  [margin s2 n0.1] labels= 1000 acc=0.8156
+  [margin_div s2 n0.1] labels=  600 acc=0.8030
+  [margin s2 n0.1] labels= 1200 acc=0.8226
+  [margin_div s2 n0.1] labels=  800 acc=0.8081
+  [margin s2 n0.1] labels= 1400 acc=0.8465
+  [margin_div s2 n0.1] labels= 1000 acc=0.8168
+  [margin s2 n0.1] labels= 1600 acc=0.8453
+  [margin_div s2 n0.1] labels= 1200 acc=0.8097
+  [margin_div s2 n0.1] labels= 1400 acc=0.8306
+  [margin s2 n0.1] labels= 1800 acc=0.8402
+  [margin_div s2 n0.1] labels= 1600 acc=0.8345
+  [margin s2 n0.1] labels= 2000 acc=0.8634
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_margin_s2.json in 93s
+  [random s0 n0.2] labels=  200 acc=0.6889
+  [margin_div s2 n0.1] labels= 1800 acc=0.8251
+  [random s0 n0.2] labels=  400 acc=0.7314
+  [random s0 n0.2] labels=  600 acc=0.7821
+  [margin_div s2 n0.1] labels= 2000 acc=0.8303
+DONE /home/claude/active-learning-hitl/results/phase2/0.1_margin_div_s2.json in 103s
+  [random s0 n0.2] labels=  800 acc=0.7873
+  [margin s0 n0.2] labels=  200 acc=0.6889
+  [random s0 n0.2] labels= 1000 acc=0.8070
+  [margin s0 n0.2] labels=  400 acc=0.7677
+  [random s0 n0.2] labels= 1200 acc=0.8003
+  [margin s0 n0.2] labels=  600 acc=0.7877
+  [random s0 n0.2] labels= 1400 acc=0.8005
+  [margin s0 n0.2] labels=  800 acc=0.8065
+  [random s0 n0.2] labels= 1600 acc=0.8158
+  [margin s0 n0.2] labels= 1000 acc=0.8218
+  [margin s0 n0.2] labels= 1200 acc=0.8286
+  [random s0 n0.2] labels= 1800 acc=0.8225
+  [margin s0 n0.2] labels= 1400 acc=0.8357
+  [random s0 n0.2] labels= 2000 acc=0.8199
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_random_s0.json in 94s
+  [margin s0 n0.2] labels= 1600 acc=0.8367
+  [margin_div s0 n0.2] labels=  200 acc=0.6889
+  [margin_div s0 n0.2] labels=  400 acc=0.7240
+  [margin s0 n0.2] labels= 1800 acc=0.8358
+  [margin_div s0 n0.2] labels=  600 acc=0.7876
+  [margin s0 n0.2] labels= 2000 acc=0.8591
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_margin_s0.json in 99s
+  [margin_div s0 n0.2] labels=  800 acc=0.7884
+  [margin_div s0 n0.2] labels= 1000 acc=0.8024
+  [random s1 n0.2] labels=  200 acc=0.7011
+  [random s1 n0.2] labels=  400 acc=0.7303
+  [margin_div s0 n0.2] labels= 1200 acc=0.8121
+  [random s1 n0.2] labels=  600 acc=0.7714
+  [margin_div s0 n0.2] labels= 1400 acc=0.8009
+  [random s1 n0.2] labels=  800 acc=0.7888
+  [random s1 n0.2] labels= 1000 acc=0.8043
+  [margin_div s0 n0.2] labels= 1600 acc=0.8114
+  [random s1 n0.2] labels= 1200 acc=0.8055
+  [margin_div s0 n0.2] labels= 1800 acc=0.8295
+  [random s1 n0.2] labels= 1400 acc=0.8170
+  [random s1 n0.2] labels= 1600 acc=0.8206
+  [margin_div s0 n0.2] labels= 2000 acc=0.8408
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_margin_div_s0.json in 100s
+  [margin s1 n0.2] labels=  200 acc=0.7011
+  [random s1 n0.2] labels= 1800 acc=0.8139
+  [margin s1 n0.2] labels=  400 acc=0.7583
+  [margin s1 n0.2] labels=  600 acc=0.8029
+  [random s1 n0.2] labels= 2000 acc=0.8221
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_random_s1.json in 94s
+  [margin s1 n0.2] labels=  800 acc=0.7890
+  [margin_div s1 n0.2] labels=  200 acc=0.7011
+  [margin s1 n0.2] labels= 1000 acc=0.8216
+  [margin_div s1 n0.2] labels=  400 acc=0.7412
+  [margin s1 n0.2] labels= 1200 acc=0.8272
+  [margin_div s1 n0.2] labels=  600 acc=0.7704
+  [margin s1 n0.2] labels= 1400 acc=0.8449
+  [margin_div s1 n0.2] labels=  800 acc=0.7740
+  [margin s1 n0.2] labels= 1600 acc=0.8237
+  [margin_div s1 n0.2] labels= 1000 acc=0.7965
+  [margin_div s1 n0.2] labels= 1200 acc=0.7955
+  [margin s1 n0.2] labels= 1800 acc=0.8305
+  [margin_div s1 n0.2] labels= 1400 acc=0.8182
+  [margin s1 n0.2] labels= 2000 acc=0.8369
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_margin_s1.json in 92s
+  [random s2 n0.2] labels=  200 acc=0.6911
+  [margin_div s1 n0.2] labels= 1600 acc=0.8205
+  [random s2 n0.2] labels=  400 acc=0.7543
+  [margin_div s1 n0.2] labels= 1800 acc=0.8220
+  [random s2 n0.2] labels=  600 acc=0.7773
+  [random s2 n0.2] labels=  800 acc=0.7793
+  [margin_div s1 n0.2] labels= 2000 acc=0.8396
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_margin_div_s1.json in 102s
+  [random s2 n0.2] labels= 1000 acc=0.7988
+  [margin s2 n0.2] labels=  200 acc=0.6911
+  [random s2 n0.2] labels= 1200 acc=0.8057
+  [margin s2 n0.2] labels=  400 acc=0.7739
+  [random s2 n0.2] labels= 1400 acc=0.8198
+  [margin s2 n0.2] labels=  600 acc=0.7854
+  [random s2 n0.2] labels= 1600 acc=0.8202
+  [margin s2 n0.2] labels=  800 acc=0.7897
+  [margin s2 n0.2] labels= 1000 acc=0.8214
+  [random s2 n0.2] labels= 1800 acc=0.8126
+  [margin s2 n0.2] labels= 1200 acc=0.7986
+  [random s2 n0.2] labels= 2000 acc=0.8195
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_random_s2.json in 94s
+  [margin s2 n0.2] labels= 1400 acc=0.8386
+  [margin_div s2 n0.2] labels=  200 acc=0.6911
+  [margin_div s2 n0.2] labels=  400 acc=0.7590
+  [margin s2 n0.2] labels= 1600 acc=0.8305
+  [margin_div s2 n0.2] labels=  600 acc=0.7726
+  [margin s2 n0.2] labels= 1800 acc=0.8377
+  [margin_div s2 n0.2] labels=  800 acc=0.7802
+  [margin_div s2 n0.2] labels= 1000 acc=0.7959
+  [margin s2 n0.2] labels= 2000 acc=0.8384
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_margin_s2.json in 105s
+  [margin_div s2 n0.2] labels= 1200 acc=0.8057
+  [margin_div s2 n0.2] labels= 1400 acc=0.8058
+  [margin_div s2 n0.2] labels= 1600 acc=0.8354
+  [margin_div s2 n0.2] labels= 1800 acc=0.8336
+  [margin_div s2 n0.2] labels= 2000 acc=0.8262
+DONE /home/claude/active-learning-hitl/results/phase2/0.2_margin_div_s2.json in 107s
